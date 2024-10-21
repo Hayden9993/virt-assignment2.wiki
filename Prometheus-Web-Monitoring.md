@@ -84,6 +84,10 @@ groups:
 After adding this alert I simply need to restart the prometheus service 
   
 ![image](https://github.com/user-attachments/assets/546933da-2c2c-49ff-90b7-cebc49594c6e)
+
+Now we can see that when our prometheus service is down with the up alert (although when prometheus is down we wont be able to use prometheus to see that it is down).
+
+This is because prometheus is the only scrape job currently.
   
 
 
