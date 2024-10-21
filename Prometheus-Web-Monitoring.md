@@ -55,8 +55,8 @@ As we can see above the prometheus service is running the last thing to try to c
   
 ![image](https://github.com/user-attachments/assets/d245c331-b6ed-4891-8ac8-e29f8cac2e8d)
   
-This was successful now I just need to add things to monitor
-
+This was successful now I just need to add things to monitor and alerts
+  
 # Adding an alert to prometheus
 
 In order to showcase usage of prometheus I have decided to create an alert for when a service goes down
