@@ -1,0 +1,49 @@
+# Installing Prometheus
+
+Once I had created the web server and was able to access it the first step is installing prometheus
+  
+[I found this quick start guide to help with my creation process](https://www.cherryservers.com/blog/install-prometheus-ubuntu)
+  
+In order to install prometheus I first updated the apt repository to keep my packages up to date
+  
+![image](https://github.com/user-attachments/assets/cf94dc9c-fdbc-47a4-b8e1-3648bb5d6b01)
+  
+Next was adding the prometheus user and group
+  
+![image](https://github.com/user-attachments/assets/82f0fa24-3cdf-4bd8-a40f-be4e3c928736)
+  
+Next was to create the file structure for prometheus and wget the install zip
+  
+![image](https://github.com/user-attachments/assets/b81581ae-f46a-4847-9a65-3da3171ad00a)
+  
+Then extract the zip contents
+  
+![image](https://github.com/user-attachments/assets/76f62b79-9e51-4839-b414-ca16457cafcf)
+  
+The final step of the install was to move all the files to their relevant places and to ensure correct permissions
+  
+![image](https://github.com/user-attachments/assets/744009ff-1098-4f38-a4b0-22b20abf4205)
+  
+# Creating Prometheus service
+
+Modifying file ```/etc/systemd/system/prometheus.service```
+```
+[Unit]
+Description=Prometheus
+Wants=network-online.target
+After=network-online.target
+
+[Service]
+User=prometheus
+Group=prometheus
+Type=simple
+ExecStart=/usr/local/bin/prometheus \
+    --config.file /etc/prometheus/prometheus.yml \
+    --storage.tsdb.path /var/lib/prometheus/ \
+    --web.console.templates=/etc/prometheus/consoles \
+    --web.console.libraries=/etc/prometheus/console_libraries
+
+[Install]
+WantedBy=multi-user.target
+```
+  
