@@ -57,5 +57,30 @@ As we can see above the prometheus service is running the last thing to try to c
   
 This was successful now I just need to add things to monitor
 
-# Customizing Prometheus
+# Adding an alert to prometheus
+
+In order to showcase usage of prometheus I have decided to create an alert for when ...
+  
+To start I need to add a line in the prometheus.yml file at ```/etc/prometheus``` to include a rule file
+  
+![image](https://github.com/user-attachments/assets/42d4f0eb-6116-4cd1-a8fc-18a81dc5ffd6)
+  
+I then created this rule file in the same directory
+
+```
+groups:
+  - name: service_alerts
+    rules:
+      - alert: ServiceDown
+        expr: up == 0
+        for: 2m  # Alert if the service is down for more than 2 minutes
+        labels:
+          severity: critical
+        annotations:
+          summary: "Service {{ $labels.job }} is down"
+          description: "The service {{ $labels.job }} at {{ $labels.instance }} is not reachable for more than 2 minutes."
+```
+
+
+
   
