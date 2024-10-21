@@ -46,4 +46,16 @@ ExecStart=/usr/local/bin/prometheus \
 [Install]
 WantedBy=multi-user.target
 ```
+
+Once the prometheus systemd file is created I reloaded the daemon and then enabled and started the prometheus service
+  
+![image](https://github.com/user-attachments/assets/0e3851cd-22b1-47bd-8f77-dfc2e4e6cba7)
+  
+As we can see above the prometheus service is running the last thing to try to confirm that the inital setup is complete is to try and connect to it through the web.
+  
+![image](https://github.com/user-attachments/assets/d245c331-b6ed-4891-8ac8-e29f8cac2e8d)
+  
+This was successful now I just need to add things to monitor
+
+# Customizing Prometheus
   
