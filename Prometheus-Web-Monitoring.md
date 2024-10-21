@@ -59,7 +59,7 @@ This was successful now I just need to add things to monitor
 
 # Adding an alert to prometheus
 
-In order to showcase usage of prometheus I have decided to create an alert for when ...
+In order to showcase usage of prometheus I have decided to create an alert for when a service goes down
   
 To start I need to add a line in the prometheus.yml file at ```/etc/prometheus``` to include a rule file
   
@@ -80,6 +80,12 @@ groups:
           summary: "Service {{ $labels.job }} is down"
           description: "The service {{ $labels.job }} at {{ $labels.instance }} is not reachable for more than 2 minutes."
 ```
+  
+After adding this alert I simply need to restart the prometheus service 
+  
+![image](https://github.com/user-attachments/assets/546933da-2c2c-49ff-90b7-cebc49594c6e)
+  
+
 
 
 
